@@ -1,0 +1,24 @@
+import { useSelector } from "react-redux";
+import { Navigate, Outlet } from "react-router-dom";
+
+const PrivateRoute = ({publicPage = false, adminOnly = false}) => {
+
+    const { user } = useSelector((state) => state.auth);
+
+    const isAdmin = user && user?.roles?.includes("ROLE_ADMIN");
+    if(publicPage) {
+        return user ? <Navigate to="/" /> : <Outlet /> // Outlet is used to render the child routes of the current route
+    }
+    
+    if (adminOnly) {
+        if(!isAdmin) {
+            return <Navigate to="/" />
+        } else {
+            return <Outlet />
+        }
+    } 
+
+    return user ? <Outlet /> : <Navigate to="/login" />
+}
+
+export default PrivateRoute

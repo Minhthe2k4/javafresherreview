@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+    <!--
+    id: the identifier of the bean
+    class: a fully-qualified class name
+    -->
+    <bean id="carSpecification" class="car.example.setter.injection.Specification">
+        <property name="make" value="Toyota"></property>
+        <property name="model" value="Corrola"></property>
+    </bean>
+
+    <!--Car needs specification as a dependency -->
+    <!--
+    name: the name of property in Car class
+    ref: the id of the class that Car is dependent
+    -->
+    <bean id="myCar" class="car.example.setter.injection.Car">
+        <property name="specification" ref="carSpecification"></property>
+    </bean>
+
+</beans>

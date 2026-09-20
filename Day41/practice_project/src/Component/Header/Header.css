@@ -1,0 +1,26 @@
+.Header {
+  height: max-content;
+  background-color: rgb(2, 2, 55);
+  padding: 20px;
+  color: rgb(255, 255, 255)
+}
+
+.Header h1 {
+  padding: 15px;
+  color: white;
+  font-size: 2.5rem;
+}
+
+nav {
+  padding-top: 15px;
+}
+
+nav a {
+  text-decoration: none;
+  padding: 10px;
+  color: white
+}
+
+nav a:hover{
+  text-decoration: underline;
+}

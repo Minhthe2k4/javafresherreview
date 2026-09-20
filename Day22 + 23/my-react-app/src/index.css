@@ -1,0 +1,142 @@
+/* display: inline:
+
+Không hỗ trợ điều chỉnh chiều cao (height) và chiều rộng (width). Kích thước của nó hoàn toàn phụ thuộc vào nội dung chữ bên trong.
+Không tự động xuống dòng (nó nằm liên tiếp nhau trên cùng một hàng giống như các chữ cái trong một câu).
+Ví dụ tiêu biểu: thẻ <span>, <a>, <strong>, <em>.
+display: block:
+
+Có hỗ trợ điều chỉnh chiều cao (height) và chiều rộng (width).
+Có tự động xuống dòng (mỗi phần tử chiếm trọn một hàng riêng biệt, đẩy các phần tử khác xuống dưới).
+Ví dụ tiêu biểu: thẻ <div>, <p>, <h1>, <ul>.
+display: inline-block (Sự kết hợp hoàn hảo):
+
+Có hỗ trợ điều chỉnh chiều cao (height) và chiều rộng (width) y như block.
+Không tự động xuống dòng y như inline (các phần tử vẫn xếp hàng ngang với nhau cho đến khi hết chỗ).
+Ví dụ tiêu biểu: thẻ <img>, <button>, <input>. */
+
+
+.card {
+  border: 1px solid black;
+  border-radius: 10px;
+  box-shadow: 5px 5px 5px black;
+  text-align: center;
+  padding: 20px;
+  max-width: 300px;
+  max-height: 300px;
+  display: inline-block;
+}
+
+
+.card .cardImage {
+  max-width: 200px;
+  max-height: 200px;
+  border-radius: 50%;
+}
+
+.card .cardTitle {
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.card .cardContent {
+  font-family: 'Times New Roman', Times, serif;
+}
+
+
+/* .btn {
+  margin-top: 20px;
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+  background-color: blue;
+  color: white;
+  font-size: 1em;
+  font-weight: bold;
+  display: block;
+  cursor: pointer;
+} */
+
+
+.student {
+  margin-right: 20px;
+  margin-top: 20px;
+  border: 1px solid black;
+  border-radius: 10px;
+  box-shadow: 5px 5px 5px black;
+  text-align: center;
+  padding: 20px;
+  max-width: 300px;
+  max-height: 300px;
+  display: inline-block;
+}
+
+
+.welcome-message {
+  color: green;
+}
+
+.login-message {
+  color: red;
+}
+
+.list-category {
+  font-family: 'Helvetica', 'Arial', sans-serif;
+  font-weight: bold;
+}
+
+.list-items {
+  list-style-type: "📌 ";
+  /* Emoji làm bullet */
+  padding-left: 40px;
+  color: #333;
+}
+
+.list-items li {
+  margin: 8px 0;
+  padding: 5px;
+  border-left: 3px solid #df1e14;
+  background-color: #f9f9f9;
+  border-radius: 4px;
+}
+
+.list-items li:hover {
+  background-color: #df1e14;
+  cursor: pointer;
+}
+
+.counter-container {
+  border: 1px solid black;
+  background-color: lightgreen;
+  width: 200px;
+  height: 150px;
+  display: inline-block;
+  border-radius: 10px;
+  box-shadow: 5px 5px 5px black;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+.counter-container .countDisplay {
+  text-align: center;
+}
+
+.counter-container .counterButton {
+  display: inline-block;
+  margin-left: 10px;
+  border-radius: 5px;
+  border: none;
+  background-color: rgb(225, 11, 150);
+  color: black;
+  font-size: 1em;
+  font-weight: bold;
+  display: inline-block;
+  cursor: pointer;
+  width: 50px;
+  height: 30px;
+  cursor: pointer;
+}
+
+.box {
+  border: 1px solid black;
+  font-weight: bold;
+  margin: 10px;
+}

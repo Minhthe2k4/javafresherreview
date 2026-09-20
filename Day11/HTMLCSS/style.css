@@ -1,0 +1,407 @@
+/* body {
+    background-color: aqua;
+} */
+
+
+/* #p1 { */
+    /* Color */
+    /* color: red; */
+
+    /* font */
+    /* font-family: Playwrite AU VIC Guides, verdana, Arial, Helvetica, sans-serif ; */
+    /*font-size: 16px;  additionally, we can also you em(1em = 100%)*/
+    /* font-weight: bold;
+    font-style:italic; */
+
+    /*Border*/
+    /* border-style:dotted;
+    border-width: 5px;
+    border-color: gray;
+    border-radius: 10px; */
+
+    /*Can you short-hand syntax: border: width style color*/
+/* } */
+
+
+/* #p2 { */
+    /* Use rgb */
+    /* color: rgb(222, 333, 232); */
+
+    /*Border*/
+    /* border-bottom: 3px solid rgb(6, 207, 120);
+    border-top: 3px solid red;
+    border-left: 3px solid red;
+    border-right: 3px solid red; */
+/* } */
+
+/* #p3 { */
+    /* color: #090999; */
+    /*Text shadow*/ 
+    /*text-shadow: horizontal offset vertical offset blur  blur-color*/
+    /* text-shadow: 3px 10px 5px rgb(163, 26, 26), -3px -10px 5px rgb(26, 163, 44)
+} */
+
+
+
+/*Box shadow*/
+/* #box {
+    width: 100px;
+    height: 100px;
+    background-color: rgb(236, 236, 236); */
+    /* box-shadow: 3px 5px 5px; hor ver blur */
+/* } */
+
+
+/* @font-face {
+    font-family: dhd; Contain the name of the font */
+    /* src: url(); Contain the folder source
+} */
+
+
+/* .box {
+    border: 5px solid;
+    font-size: 5rem;
+    width: 200px;
+    height: 200px;
+} */
+
+
+/* #box1 {
+    background-color: red;
+    margin-top: 50px; */
+    /* right left right or use margin: for 4 sides*/
+    /*margin-left: auto => stick to the right of the browser*/
+/* } */
+
+/* #box2 {
+    background-color:rgb(26, 163, 44);
+    margin-top: 100px
+} */
+
+
+/* #img1 {
+    float: left; Text will surround the image on the right side
+    margin-right: 10px
+} */
+
+/* #img2 {
+    float: right;
+    margin-right: 10px
+} */
+
+/* body {
+    border: 3px solid;
+    display: flow-root; /*Help to prevent the image to be over the border which was set
+} */
+
+
+
+ /* <!--overflow = property that sets the desired 
+                   behavior when content does not fit in the
+                   parent element box (overflows )
+                   
+                   overflow: visible don't create any apparent changes
+                             hidden: the parts which are overflowed the border will be hidden
+                             clip: is quite the same as hidden, but it will include
+                             overflow-clip-margin to determine how many pixels you want to overflow
+                             scroll: can scroll the content on the border
+                             auto: include the scroll(can be hidden based on situation) */
+
+/* .my-box {
+    border: 10px solid;
+    height: 75px;
+    overflow: scroll;
+} */
+
+
+/* #div {
+    background-color: red;
+    width: 100px;
+    height: 100px;
+}
+
+#span {
+    background: blue;
+} */
+
+
+/* .box {
+    border: 2px solid;
+    height: auto;
+    width: auto;
+
+} */
+
+/*when set position to be relative, we can move right, left.... as we want*/
+/* #box1 {
+    width: 200px;
+    height: 200px;
+    background-color: aqua;
+    position: sticky;
+    top: 0px;
+    top: 100px;
+    left: 100px;
+} */
+
+/* #box2 {
+    width: 100px;
+    height: 100px;
+    background-color: red;
+    position: absolute;
+} */
+
+
+/*Background image*/
+/*when we insert the pic whose size is very small, the browser will repeat the picture until it can be full the entire screen*/
+/*To eliminate it, use background-repeat*/
+/*background-attachment: fixed: fix the pic although we attempt to scroll the screen*/
+/* body {
+    background-image: url(apple-touch-icon.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    background-size: cover;
+} */
+
+
+
+/*Pseudo classes*/
+/* a {
+    color: rgb(10, 179, 235);
+}
+
+a:hover {
+    color: red;
+    font-size: 1.1em;
+}
+
+
+a:active {
+    color: green;
+    font-size: 1.1em;
+} */
+
+/*is applied when users clicked on the button*/
+/* a:visited {
+    color: grey;
+} */
+
+
+/* li:hover {
+    background-color: yellow;
+} */
+
+
+/*not being hovered over*/
+/* li:not(:hover) {
+    background-color: aliceblue;
+}
+
+/*nth-child - mark the value specified
+li:nth-child(1) {
+    background-color: aqua;
+} */
+
+
+/* #greeting p {
+    background-color: aquamarine ;
+    padding: 10px;
+    display: none;
+}
+
+#greeting:hover p {
+    display: block;
+} */
+
+/*Set the first letter*/
+/* h1::first-letter {
+    font-size: 100px;
+    font-style: italic;
+}
+
+p::first-line {
+    background-color: green;
+} */
+
+/*used to highlight by keeping the mouse and move to the letters or sth you want to mark*/
+/* p::selection {
+    color: rgb(224, 162, 162);
+    background-color: rgb(151, 42, 42);
+} */
+
+/*Add sth before li*/
+/* #fruit li::before {
+    content: "v"
+}
+
+
+#apple::after {
+    content: " jojdo";
+} */
+
+/*change the mark*/
+/* #fruits li::marker {
+    color: green;
+} */
+
+
+/* .pagination {
+    text-align: center;
+}
+
+.pagination a {
+    color: black;
+    text-decoration: none;
+    padding: 8px 15px;
+    display: inline-block;
+}
+
+
+.pagination a.active {
+    background-color: greenyellow;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.pagination a:hover:not(.active) {
+    background-color: lightgrey;
+    border-radius: 5px;
+} */
+
+/*Can watch again if want*/
+
+
+/*Navigation bar*/
+
+
+/*Website layout*/
+*{
+    margin: 0px;
+    box-sizing: border-box;
+}
+
+
+header {
+    background-color: lightgreen;
+    text-align: center;
+    padding: 15px;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.navbar {
+    background-color: black;
+    height: 30px;
+}
+
+aside {
+    width: 20%;
+    float: left;
+    padding: 10px;
+}
+
+section {
+    width: 40%;
+    float: left;
+    padding: 10px;
+}
+
+article {
+    width: 40%;
+    float: left;
+    padding: 10px;
+}
+
+footer {
+    display: block;
+    /*Clear the float property*/
+    clear: both;
+    background-color: rgb(187, 189, 187);
+    text-align: center;
+    padding: 20px;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+
+/*Set rule*/
+/* @media screen and (max-width: 600px) {
+    aside, section, article {
+        width: 100%;
+        float: none;
+    }
+}
+
+.fa-sharp.fa-solid.fa-house {
+    color: rgb(177, 19, 19);
+}
+
+.fa-brands.fa-facebook-messenger {
+    color: lightseagreen;
+}
+    */
+
+
+/*Flexbox
+.container {
+    display: flex;
+    border: 10px solid black;
+    height: 90vh;
+    flex-direction: row; Can also set row-reverse/column/column-reverse
+    justify-content:stretch;
+    column-gap: 10px;
+}
+
+
+.box {
+    width: 150px;
+    height: 150px;
+    font-size: 2em;
+    border-radius: 10px;
+    text-align: center;
+}
+
+#box1{
+    background-color: lightgreen;
+}
+
+#box2{
+    background-color: lightblue;
+}
+
+#box3{
+    background-color: lightyellow;
+}
+
+#box4{
+    background-color: lightpink;
+} */
+
+body {
+    margin: 0px;
+}
+
+#Box1 {
+    width: 250px;
+    height: 250px;
+    border: 5px solid black;
+    font-size: 5em;
+    text-align: center;
+    background-color: lightgreen;
+
+
+    transform: translateX(50px); /*Also have a lot of other properties*/
+
+}
+
+.box {
+    padding: 20px;
+    width: 150px;
+    height: 150px;
+    justify-content: center;
+    font-size: 25px;
+    background-color: lightgreen;
+}
+
+/*edit the animation*/
+@keyframes

@@ -1,0 +1,16 @@
+.project-section h2 {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.project-list {
+  color: black
+}
+
+.project-list .project-item {
+  padding: 10px;
+}
+
+.project-list .project-item p {
+  padding: 10px;
+}

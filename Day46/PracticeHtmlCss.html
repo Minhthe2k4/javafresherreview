@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice</title>
+</head>
+
+<style>
+    * {
+        padding: 0px;
+        margin: 0px;
+        box-sizing: border-box; /*It will help to modify the element which is the same as the width we have set
+        If we add padding, sth..., it will try to adjust appropriately*/
+    }
+    .box {
+        background-color: lightblue;
+        width: 200px;  /*Width nay thuc chat la width cua content*/
+        padding: 20px; /*Chieu rong thuc te la 200 + 20*/
+    }
+
+    .flex {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .menu {
+        display: flex;
+        justify-content: space-between;
+        padding: 20px;
+        background-color: lightblue;
+    }
+</style>
+<body>
+    <!-- <div class="box">
+        Hello World
+    </div> -->
+
+    <!-- 
+    Flexbox helps to arrange child elements into one direction (row or column)
+
+    Flex Container (Father card): The place that activates flex function: display: flex => The container becomes flex container
+
+    Flex Item (Child card): The place that is arranged by flex function => The child elements become flex items
+
+    When we set that, it will arrange flex items into a row because it will be set (flex-direction: row) by default
+
+    Flexbox doesn't arrange in column or row by default, it depends on Main Axis and Cross Axis
+
+    Main Axis (X-axis): The direction of the flex container (Ox)
+
+    Cross Axis (Y-axis): The direction perpendicular to the main axis (Oy)
+
+    Justify-content: modify according to main axis (ox) (
+            it can change if there's enough space in flex container, it will not justify according to the whole screen
+            the horizontal direction is always having enough space because .flex is using <div /> card
+    )
+
+    Values of justify-content: flex-start, center, flex-end, space-between(A sat phai, C sat trai, khoang giua chia deu)
+, space-evenly: khoang cach deu ca 2 ben, gap: khoang cach deu giua cac item (thay the cho margin), 
+
+
+    Align-items: always modify according to cross axis(oy)
+
+
+-->
+
+    <!-- <div class="flex">
+        <div class="box">Box 1</div>
+        <div class="box">Box 2</div>
+        <div class="box">Box 3</div>
+    </div> -->
+
+    <!-- <nav class="menu">
+        <div>Logo</div>
+
+        <div>Home</div>
+
+        <div>About</div>
+
+        <div>Contact</div>
+    </nav> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- CSS Grid  -->
+    <!-- Grid helps to arrange child elements into 2 dimensions (row and column) -->
+
+    <!-- Nó đặc biệt phù hợp để làm:
+        Dashboard
+        Trang thương mại điện tử
+        Gallery ảnh
+        Trang chủ website
+        Layout Header - Sidebar - Content - Footer 
+    -->
+
+    <!-- Like Flexbox, Grid also has -->
+    <!-- 
+            Grid Container:  is the father card (when write display: grid -> container becomes grid container)
+
+            <div class="container">
+
+                <div>A</div>
+
+                <div>B</div>
+
+                <div>C</div>
+
+            </div>
+
+            A, B, C are grid items
+    -->
+
+    <!-- 
+            Grid will devide into columns and rows 
+
+            It will create a surface (2D)
+
+            +-----+-----+-----+
+            |     |     |     |
+            +-----+-----+-----+
+            |     |     |     |
+            +-----+-----+-----+
+            |     |     |     |
+            +-----+-----+-----+
+
+            Each cell is called a grid cell
+            
+    -->
+
+    <!-- Grid-template-columns: define the number of columns and the width of each column -->
+
+    <!-- 
+        <div class="container">
+
+            <div>A</div>
+
+            <div>B</div>
+
+            <div>C</div>
+
+        </div>
+
+        .container {
+            display: grid;
+            grid-template-columns: 100px 200px 300px; //It can use the fr unit (fr = fraction)
+        }
+
+        This means: 
+        Column 1: 100px
+        Column 2: 200px
+        Column 3: 300px
+
+
+        We can also write repeat(3, 100px) to create 3 columns with the width of 100px each
+    -->
+
+
+    <!-- gap: define the space between grid cells -->
+
+    <!-- 
+        .container {
+            display: grid;
+            grid-template-columns: 100px 200px 300px;
+            gap: 10px;
+        }
+
+        This means: 
+        Column 1: 100px
+        Column 2: 200px
+        Column 3: 300px
+        Gap between columns: 10px
+    -->
+
+    <!-- Auto-fit: CSS will automatically determine how many columns it should create -->
+
+    <!-- 
+            Minmax(min, max)
+            It will create a column with the width of at least min and at most max
+
+            Example: 
+            .container {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            This means: 
+            Column 1: at least 200px and at most 1fr
+            Column 2: at least 200px and at most 1fr
+            Column 3: at least 200px and at most 1fr
+    -->
+
+    <!-- Grid-template-rows: define the number of rows and the height of each row -->
+
+    <!-- 
+        .container {
+            display: grid;
+            grid-template-rows: 100px 200px 300px;
+        }
+
+        This means: 
+        Row 1: 100px
+        Row 2: 200px
+        Row 3: 300px
+    -->
+
+
+    <!-- Grid-template-areas: define the layout of the grid -->
+
+    <!-- 
+        .container {
+            display: grid;
+            grid-template-areas: 
+                "header header header"
+                "sidebar content content"
+                "footer footer footer";
+        }
+
+        This means: 
+        Row 1: header header header
+        Row 2: sidebar content content
+        Row 3: footer footer footer
+    -->
+
+
+    <!-- Grid-area: define the position of the grid item -->
+
+    <!-- 
+        .container {
+            display: grid;
+            grid-template-areas: 
+                "header header header"
+                "sidebar content content"
+                "footer footer footer";
+        }
+
+        .header {
+            grid-area: header;
+        }
+
+        .sidebar {
+            grid-area: sidebar;
+        }
+
+        .content {
+            grid-area: content;
+        }
+
+        .footer {
+            grid-area: footer;
+        }
+    -->
+
+        <!-- CSS Position  -->
+
+        <!-- 
+            Position is used to position the element in the page
+
+            The default value is static
+
+            The values are: static, relative, absolute, fixed, sticky
+        -->
+
+        <!-- relative: change the position of the element compared to its initial position -->\
+
+        <!-- Eg:
+         Ban đầu
+
+        +---------+
+        | Box     |
+        +---------+
+
+        Sau khi set:  left:50px;
+
+        thành
+
+                    +---------+
+                    | Box     |
+                    +---------+
+
+            Nó dịch sang phải 50px.
+
+        Although we can see that the box has moved, its initial position is still retained
+
+        <div style="color: green">
+            <div style="position: relative; top: 50px">1</div>
+            <div>2</div>
+            <div>3</div>
+        </div>
+        (Although 1 has changed the position, 2 and 3 don't change together with 1)
+        -->
+
+
+        <!-- 
+                absolute: change the position of the element compared to its nearest positioned ancestor which has the position != static
+
+                Ex: 
+
+                <div style="position: relative">
+                    <div style="position: absolute; top: 50px; left: 50px">1</div>
+                    <div>2</div>
+                    <div>3</div>
+                </div>
+
+                Why parent has position: relative?
+                Because if parent doesn't have position != static, then absolute will compare to the nearest positioned ancestor which has the position != static
+                If it can't find any ancestors which have position, it will take viewport as the nearest positioned ancestor
+
+                
+        -->
+
+
+        <!-- 
+                Fixed: it always attaches to viewport
+
+                Ex: 
+
+                <div style="position: fixed; top: 50px; left: 50px">1</div>
+                <div>2</div>
+                <div>3</div>
+
+                This means: 
+                1 will always be at the top 50px and left 50px of the viewport
+                2 and 3 will not change together with 1
+                although you try to scroll the screen, 1 still keeps that position
+         -->
+
+    
+
+         <!-- 
+                Sticky: it is a combination of relative and fixed
+
+                Ex: 
+
+                <div style="position: sticky; top: 50px; left: 50px">1</div>
+                <div>2</div>
+                <div>3</div>
+
+                This means: 
+                1 will always be at the top 50px and left 50px of the viewport
+                2 and 3 will not change together with 1
+                although you try to scroll the screen, 1 still keeps that position
+         -->
+
+        <!--
+                Responsive: 
+                It means that the website will adapt to different screen sizes
+                
+
+                It will use Media Query to implement that
+                @media screen and (max-width:768px){
+
+                    CSS
+
+                }
+
+                
+                
+           -->
+       
+        
+        
+
+
+
+
+</body>
+</html>
+        
+        
+
+
+
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,4 @@
+package com.example.educraft.payload;
+
+public class UserDTO {
+}

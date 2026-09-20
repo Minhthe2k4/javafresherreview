@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice Grid Template Areas</title>
+</head>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .grid {
+        display: grid;
+        height: 100vh;
+        /* Hàng: Header (2fr ~ 20%), Main (7fr ~ 70%), Footer (1fr ~ 10%) */
+        grid-template-rows: 2fr 7fr 1fr;
+        
+        /* Cột: Sidebar (3fr ~ 30%), Content (7fr ~ 70%) */
+        grid-template-columns: 3fr 7fr;
+        
+        /* Định nghĩa sơ đồ layout */
+        grid-template-areas: 
+            "header header"
+            "sidebar content"
+            "footer footer";
+    }
+
+    /* Gán từng class vào khu vực tương ứng đã định nghĩa ở trên */
+    .header {
+        grid-area: header;
+        background-color: lightblue;
+    }
+
+    .sidebar {
+        grid-area: sidebar;
+        background-color: lightcoral;
+    }
+
+    .content {
+        grid-area: content;
+        background-color: lightyellow;
+    }
+
+    .footer {
+        grid-area: footer;
+        background-color: lightblue;
+    }
+
+    /* CSS chung để căn giữa chữ và tô viền các khối */
+    /*Child combinator: > (chỉ chọn con trực tiếp)
+    */
+    .grid > div {
+        border: solid 1px black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        font-weight: bold;
+    }
+</style>
+<body>
+    <div class="grid">
+        <div class="header">A (Header)</div>
+        <div class="sidebar">B (Sidebar)</div>
+        <div class="content">C (Content)</div>
+        <div class="footer">D (Footer)</div>
+    </div>
+</body>
+</html>

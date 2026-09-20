@@ -1,0 +1,12 @@
+package com.example.autowire.constructor;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+
+public class App {
+    static void main() {
+        ApplicationContext context = new ClassPathXmlApplicationContext("autowireByConstructor.xml");
+        Car car = (Car) context.getBean("myCar");
+        car.displayDetails();
+    }
+}

@@ -1,0 +1,10 @@
+.contact-section {
+  padding: 40px;
+  height: max-content;
+  background-color: rgb(214, 210, 210);
+  color: black
+}
+
+.contact-section h2 {
+  font-weight: bold;
+}

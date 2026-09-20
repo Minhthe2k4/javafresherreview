@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+    <!--
+    id: the identifier of the bean
+    class: a fully-qualified class name
+    -->
+    <!--Autowire by type is applied here, it will not depend on id anymore, it will depend on type -->
+    <!--If there are two beans which have the same type, program will get confusion ( error )-->
+    <!--Only exist one bean with one type-->
+    <bean id="specification" class="com.example.autowire.type.Specification">
+        <property name="make" value="Toyota"></property>
+        <property name="model" value="Corrola"></property>
+    </bean>
+
+    <!--Car needs specification as a dependency -->
+    <!--If set autowire="byType", Spring tries to look for bean that matches the type of property-->
+    <bean id="myCar" class="com.example.autowire.type.Car" autowire="byType">
+
+    </bean>
+
+
+
+
+</beans>

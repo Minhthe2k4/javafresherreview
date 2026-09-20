@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap" rel="stylesheet">
+  <!-- 
+    LỖI 1 (FONT THIẾU): 
+    Bạn chưa import phông chữ "Outfit" từ Google Fonts ở đây. 
+    Làm cho toàn bộ chữ nội dung bị hiển thị bằng phông mặc định của máy tính (nhìn rất thô).
+    SỬA ĐÚNG: Cần import cả Outfit như sau:  -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+
+  <title>Frontend Mentor | Recipe page (Your Work with Feedback)</title>
+
+  <style>
+
+    * {
+      padding: 0px;
+      margin: 0px;
+      box-sizing: border-box;
+    }
+    .attribution { font-size: 0.6875rem; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+
+    .whole-screen{
+      /* 
+        LỖI 2 (SAI MÀU NỀN): 
+        background-color đang để màu hồng nhạt hsl(330, 100%, 98%). 
+        Theo style-guide.md, nền web chính là Stone 100: hsl(30, 54%, 90%), còn màu hồng này chỉ dùng cho phần time chuẩn bị.
+      */
+      /* background-color: hsl(330, 100%, 98%); */
+
+      background-color: hsl(30, 54%, 90%);
+      
+      /* 
+        LỖI 3 (CHIỀU CAO CỐ ĐỊNH): 
+        Đặt khống height: 200vh sẽ tạo ra khoảng trống màu hồng rất lớn ở cuối trang web.
+        SỬA ĐÚNG: Nên kết hợp min-height: 100vh để trang tự co giãn linh hoạt và padding hợp lý.
+      */
+      /* height: 200vh; */
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .recipe-card{
+      background-color: white;
+      
+      /* 
+        LỖI 4 (RESPONSIVE): 
+        Đặt width cứng 600px làm card bị tràn màn hình trên điện thoại (vd: màn hình 375px).
+        SỬA ĐÚNG: Dùng max-width: 736px và width: 100% để card tự động co lại trên màn hình nhỏ.
+
+        LỖI 5 (CHIỀU CAO CỐ ĐỊNH): 
+        Đặt height: 160vh làm nội dung bên trong bị cắt hoặc nhảy ra ngoài khung nếu ta thêm/bớt chữ.
+        SỬA ĐÚNG: Nên xóa dòng này đi, dùng padding để thẻ tự tạo độ rộng theo nội dung (height mặc định là auto).
+      */
+      max-width: 736px;
+      width: 100%; /*Bắt buộc thẻ này phải luôn luôn cố gắng phình to hết cỡ bằng 100% chiều rộng của thẻ cha/ man hinh thiet bi. */
+      /* width: 600px; */
+      /* height: 160vh; */
+      border-radius: 40px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      font-size: 16px;
+    }
+
+    img {
+      border-radius: 20px;
+      
+      /* 
+        LỖI 6 (ẢNH KHÔNG TRỒNG KHỚP): 
+        width: 540px là kích thước tĩnh. Trên điện thoại chiều rộng ảnh sẽ lớn hơn màn hình gây vỡ trang.
+        SỬA ĐÚNG: Sử dụng width: 100%; height: auto; để ảnh co giãn tự động theo thẻ cha.
+      */
+      max-width: 540px;
+      width: 100%; /*Bắt buộc thẻ này phải luôn luôn cố gắng phình to hết cỡ bằng 100% chiều rộng của thẻ cha/ man hinh thiet bi. */
+      height: auto; /*Để ảnh co giãn tự động theo chieu dai width: 100% tranh vo anh. */
+      align-self: center; /*Align only the image*/
+    }
+
+
+    .nutrition ul li {
+      list-style-type: none;
+    }
+
+    h1 {
+      font-family: "Young Serif", serif;
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    .preparation-time-header {
+      color: hsl(332, 51%, 32%)
+    }
+
+    .introduction {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .introduction p {
+      font-family: "Outfit", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    .preparation-time {
+      background-color: hsl(330, 100%, 98%);
+      border-radius: 20px;
+      font-family: "Outfit", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .preparation-time ul li {
+      font-family: "Outfit", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      padding-bottom: 7px;
+    }
+
+    .preparation-time ul li::marker {
+      color: hsl(332, 51%, 32%);
+    }
+
+    .ingredient ul li {
+      font-family: "Outfit", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      padding-bottom: 7px;
+    }
+
+    .ingredient ul li::marker {
+      color: hsl(14, 45%, 36%);
+    }
+
+    /* 
+      LỖI 7 (FONT CHO TIÊU ĐỀ MỤC):
+      .ingredient-header, .instruction-header, .nutrition-header không khai báo font-family.
+      Làm tiêu đề của các mục này bị lỗi hiển thị phông chữ có chân mặc định của trình duyệt.
+      SỬA ĐÚNG: Thêm font-family: "Young Serif", serif;
+    */
+    .ingredient-header, .instruction-header, .nutrition-header {
+      font-family: "Young Serif", serif;
+      color: hsl(14, 45%, 36%);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .instruction ol li {
+      font-family: "Outfit", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      padding-bottom: 15px;
+    }
+
+    .instruction ol li::marker {
+      color: hsl(14, 45%, 36%);
+      font-weight: bold;
+    }
+
+    .nutrition p {
+      font-family: "Outfit", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      padding-bottom: 7px;
+    }
+
+    .nutrition ul li {
+      font-family: "Outfit", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      padding-bottom: 7px;
+    }
+
+    .nutrition table tr td {
+      font-family: "Outfit", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      padding-bottom: 20px;
+      padding-left: 30px;
+    }
+
+     
+    /* 
+      LỖI 8 (LẠM DỤNG ID TRÙNG LẶP):
+      CSS selector viết dạng #td2 nhưng trong HTML lại viết class này lặp lại 4 lần.
+      Mã lỗi cú pháp HTML vì ID là duy nhất. 
+
+      LỖI 9 (PADDING CỨNG TRÊN BẢNG):
+      padding-left: 200px và padding-right: 120px là static padding quá to. 
+      Khi màn hình nhỏ dưới 350px, nó sẽ ép các cột lấn ra ngoài rìa card.
+      SỬA ĐÚNG: Thiết lập chiều rộng của bảng width: 100%, chia đều cột bằng width: 50% ở thẻ td.
+    */
+    .nutrition table tr #td2 {
+      color:hsl(14, 45%, 36%);
+      font-weight: bold;
+      padding-left: 200px;
+      padding-right: 120px;
+    }
+
+    table tr td {
+      border-bottom: 0.5px solid hsl(30, 18%, 87%);
+    }
+
+    
+  </style>
+</head>
+<body>
+  <div class="whole-screen">
+    <div class="recipe-card">
+      <!-- 
+        LỖI 10 (CÚ PHÁP SAI ĐƠN VỊ THẺ HTML):
+        Trong HTML, thuộc tính width và height phải là số thuần túy (width="400" height="300").
+        Bạn viết width="400px" là cú pháp sai tiêu chuẩn của HTML (nó chỉ được dùng trong CSS). 
+      -->
+      <img src="./assets/images/image-omelette.jpeg" alt="" width="400" height="300">
+      
+      <div class="introduction">
+        <h1>Simple Omelette Recipe</h1>
+        <p>An easy and quick dish, perfect for a breakfast, lunch, or dinner. This classic omelette combines eggs, butter and salt for a delicious and satisfying meal.</p>
+      </div>
+      
+      <div class="preparation-time">
+        <h2 class="preparation-time-header">Preparation time</h2>
+        <!-- 
+          LỖI 11 (INLINE STYLES - CSS TRONG HTML):
+          Không nên viết style="padding-left: 30px;" hay style="margin-left: 30px;" trực tiếp trong HTML.
+          SỬA ĐÚNG: Nên thiết kế class cho ul/ol rồi viết CSS căn chỉnh lề (margin/padding) trong thẻ <style>.
+        -->
+        <ul style="padding-left: 30px;">
+          <li><b>Total:</b> Approximately 10 minutes</li>
+          <li><b>Preparation:</b> 5 minutes</li>
+          <li><b>Cooking:</b> 5 minutes</li>
+        </ul>
+      </div>
+      
+      <div class="ingredient">
+        <h2 class="ingredient-header" style="margin-bottom: 10px;">Ingredients</h2>
+        <ul style="margin-left: 30px;">
+          <li>2-3 large eggs</li>
+          <li>1 tablespoon of butter</li>
+          <li>Salt to taste</li>
+          <li>Pepper to taste</li>
+        </ul>
+      </div>
+      <hr>
+      
+      <div class="instruction">
+        <h2 class="instruction-header" style="margin-bottom: 10px;">Instructions</h2>
+        <ol style="margin-left: 30px;">
+          <li><b>Beat the eggs:</b> Crack the eggs into a bowl and beat them until they are well combined.</li>
+          <li><b>Melt the butter:</b> Heat the butter in a non-stick skillet over medium heat until it is melted and bubbly.</li>
+          <li><b>Cook the eggs:</b> Pour the eggs into the skillet and cook until they are set.</li>
+          <li><b>Season the eggs:</b> Season the eggs with salt and pepper to taste.</li>
+          <li><b>Serve:</b> Serve the omelette immediately.</li>
+        </ol>
+      </div>
+      <hr>
+      
+      <div class="nutrition">
+        <h2 class="nutrition-header" style="margin-bottom: 10px;">Nutrition</h2>
+        <p style="margin-bottom: 10px;">The below is an approximation of the nutritional information for a single serving of this recipe:</p>
+        <table>
+          <tr>
+            <td>Calories</td>
+            <!-- LỖI 8 (LẶP ID): Dưới này có 4 thẻ td dùng chung id="td2" -> Sai chuẩn! -->
+            <td id="td2">250kcal</td>
+          </tr>
+          
+          <tr>
+            <td>Protein</td>
+            <td id="td2">15g</td>
+          </tr>
+          
+          <tr>
+            <td>Carbohydrates</td>
+            <td id="td2">2g</td>
+          </tr>
+          
+          <tr>
+            <td>Fat</td>
+            <td id="td2">20g</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

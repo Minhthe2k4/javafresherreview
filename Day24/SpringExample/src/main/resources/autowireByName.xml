@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+    <!--
+    id: the identifier of the bean
+    class: a fully-qualified class name
+    -->
+    <!--Autowire by name is applied here -> put "specification" from Specification class into id-->
+    <bean id="specification" class="com.example.autowire.name.Specification">
+        <property name="make" value="Toyota"></property>
+        <property name="model" value="Corrola"></property>
+    </bean>
+
+    <!--Car needs specification as a dependency -->
+    <!--If set autowire="byName", Spring tries to look for bean that matches the name of property-->
+    <bean id="myCar" class="com.example.autowire.name.Car" autowire="byName">
+
+    </bean>
+
+
+
+
+</beans>

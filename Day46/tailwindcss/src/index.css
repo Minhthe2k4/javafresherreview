@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@custom-variant darkMode (&:where(.dark, .dark *)); /*Báo cho Tailwind biết bất cứ khi nào phần tử cha/bọc ngoài (như thẻ <html>) có class .dark, hãy ưu tiên áp dụng các style của dark:*/
+
+@theme {
+  /* 1. Thiết lập Custom Colors (Tự động sinh ra bg-brand-primary, text-brand-primary,...) */
+  --color-brand-primary: #3b82f6;      /* Thêm màu mới hoàn toàn */
+  --color-brand-dark: #0f172a;
+  --color-success: #10b981;
+  
+  /* Hoặc ghi đè (override) màu mặc định của Tailwind */
+  --color-blue-500: #1d4ed8;
+  /* 2. Thiết lập Custom Fonts (Tự động sinh ra class font-display, font-sans,...) */
+  --font-display: "Oswald", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  /* 3. Thiết lập Border Radius (Tự động sinh ra rounded-custom,...) */
+  --radius-custom: 1.5rem;
+  /* 4. Thiết lập Spacing / Size */
+  --spacing-128: 32rem;
+}
+
+
+/* If you want to use in Tailwind, just pick it and put into className */

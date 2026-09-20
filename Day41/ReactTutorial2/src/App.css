@@ -1,0 +1,45 @@
+.screen-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+
+.form {
+    width: 300px;
+    border: 0.5px;
+    border-color: black;
+    background-color: rgb(236, 235, 235);
+    text-align: left;
+    color: black;
+    padding: 30px;
+    box-shadow: 2px 2px 1px 1px;
+}
+
+.form h2 {
+    text-align: center;
+    font-weight: bold;
+}
+
+.form h3 {
+    text-align: center;
+}
+
+.text, .checkBox, .radio, .select, .form-data {
+    padding-bottom: 7px;
+}
+
+.form .form-data {
+    margin-top: 20px;
+    border: 1px solid black;
+    padding: 3px;
+    background-color: lightgreen;
+}
+
+
+
+/* Next exercise */
+.color-set div {
+    margin-right: 10px
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- <label for="firstNumber">Nhập số thứ nhất</label>
+    <input type="text" id="firstNumber"><br>
+    <label for="secondNumber">Nhập số thứ hai</label>
+    <input type="text" id="secondNumber"><br>
+    <label>Phép tính: </label>
+    <div id="calculation" style="display: inline">
+        <button id="plus"> + </button>
+        <button id="subtract"> - </button>
+        <button id="multiply"> * </button>
+        <button id="divide"> / </button>
+    </div>
+    <button id="result" style="display: block">Tính toán</button>
+
+    <div id="answer"></div> -->
+
+    <h2>Danh sách nhân sự (Fetch từ person.json)</h2>
+    <table border="1" style="border-collapse: collapse; width: 60%; text-align: left;">
+        <thead>
+            <tr>
+                <th style="padding: 8px;">Tên</th>
+                <th style="padding: 8px;">Tuổi</th>
+                <th style="padding: 8px;">Trạng thái</th>
+            </tr>
+        </thead>
+        <tbody id="person-table-body">
+            <!-- Sử dụng thẻ template để tạo sẵn cấu trúc HTML ngay trong tbody -->
+            <template id="row-template">
+                <tr>
+                    <td class="col-name" style="padding: 8px;"></td>
+                    <td class="col-age" style="padding: 8px;"></td>
+                    <td class="col-status" style="padding: 8px;"></td>
+                </tr>
+            </template>
+        </tbody>
+    </table>
+
+    <script type = "module" src="./index.js"></script>
+</body>
+</html>
